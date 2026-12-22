@@ -1,0 +1,95 @@
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 22px 0 18px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255,255,255,.025);
+}
+.auth-tab {
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #aeb3bf;
+  cursor: pointer;
+  font-weight: 700;
+}
+.auth-tab[aria-selected="true"] {
+  background: rgba(167,239,203,.13);
+  color: var(--green);
+}
+.auth-form[hidden] { display: none; }
+.modal-card .auth-form {
+  display: grid;
+  gap: 13px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  text-align: right;
+}
+.modal-card .auth-form[hidden] { display: none; }
+.modal-card { max-height: calc(100vh - 32px); overflow-y: auto; }
+.auth-field { display: grid; gap: 6px; }
+.auth-field label { color: #c4c9d2; font-size: 12px; }
+.modal-card .auth-field input,
+.modal-card .auth-password input {
+  width: 100%;
+  height: 45px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255,255,255,.025);
+  color: var(--text);
+  padding: 0 12px;
+  outline: 0;
+  text-align: right;
+}
+.modal-card .auth-field input:focus,
+.modal-card .auth-password input:focus { border-color: rgba(167,239,203,.55); }
+.auth-password { display: flex; gap: 7px; }
+.modal-card .auth-password input { flex: 1; min-width: 0; }
+.auth-password button {
+  width: 48px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255,255,255,.04);
+  color: #c4c9d2;
+  cursor: pointer;
+}
+.auth-strength { height: 3px; border-radius: 4px; background: #282d38; overflow: hidden; }
+.auth-strength span { display: block; width: 0; height: 100%; background: #ed8b8b; transition: width .2s, background .2s; }
+.auth-strength-label { color: #858b99; font-size: 11px; }
+.modal-card .auth-submit {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--green);
+  color: #101419;
+  font-weight: 800;
+  cursor: pointer;
+}
+.auth-notice {
+  display: block;
+  height: auto;
+  min-height: 20px;
+  margin-top: 14px;
+  color: #f0c77c;
+  font-size: 11px;
+  line-height: 1.7;
+}
+.auth-notice.error { color: #ff9a9a; }
+.auth-notice.success { color: var(--green); }
+.auth-demo-note {
+  color: #858b99;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 14px 0 0;
+}
+@media (max-width: 580px) {
+  .modal-card { padding: 30px 22px; }
+}

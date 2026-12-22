@@ -1,0 +1,20 @@
+# Private keys and local TLS certificates
+*.pem
+*.pfx
+*.key
+localhost-cert.*
+localhost-key.*
+localhost-chain.*
+openssl-local.conf
+
+# Local certificate and gateway setup scripts
+setup-ssl.ps1
+generate-local-certificate.ps1
+start-https-gateway.ps1
+
+# Local databases and environment files
+*.db
+*.sqlite
+.env
+.env.*
+!.env.example
