@@ -52,7 +52,27 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && modal.classList.contains('open')) closeAccountModal();
 });
 
-registerPanel.addEventListener('submit', (event) => {
+async function submitAccountRequest(endpoint, payload, successMessage) {
+  authMessage.textContent = 'جارٍ التحقق…';
+  authMessage.className = 'auth-notice';
+  try {
+	const response = await fetch(endpoint, {
+	  method: 'POST',
+	  credentials: 'same-origin',
+	  headers: { 'Content-Type': 'application/json' },
+	  body: JSON.stringify(payload)
+	});
+	const result = await response.json().catch(() => ({}));
+	if (!response.ok) throw new Error(result.error || 'تعذّر إكمال الطلب.');
+	authMessage.textContent = successMessage;
+	authMessage.className = 'auth-notice success';
+  } catch (error) {
+	authMessage.textContent = error.message || 'تعذّر الاتصال بالخادم.';
+	authMessage.className = 'auth-notice error';
+  }
+}
+
+registerPanel.addEventListener('submit', async (event) => {
   event.preventDefault();
   const password = document.getElementById('registerPassword').value;
   const confirmPassword = document.getElementById('confirmPassword').value;
@@ -62,14 +82,20 @@ registerPanel.addEventListener('submit', (event) => {
 	document.getElementById('confirmPassword').focus();
 	return;
   }
-  authMessage.textContent = 'لم يتم إنشاء الحساب: واجهة الخادم وقاعدة البيانات غير مربوطتين بعد.';
-  authMessage.className = 'auth-notice';
+  await submitAccountRequest('/api/register', {
+	displayName: document.getElementById('displayName').value,
+	username: document.getElementById('username').value,
+	email: document.getElementById('registerEmail').value,
+	password
+  }, 'تم إنشاء الحساب وتسجيل الدخول بنجاح.');
 });
 
-loginPanel.addEventListener('submit', (event) => {
+loginPanel.addEventListener('submit', async (event) => {
   event.preventDefault();
-  authMessage.textContent = 'تعذّر تسجيل الدخول: يلزم ربط خدمة المصادقة بالخادم.';
-  authMessage.className = 'auth-notice';
+  await submitAccountRequest('/api/login', {
+	email: document.getElementById('loginEmail').value,
+	password: document.getElementById('loginPassword').value
+  }, 'تم تسجيل الدخول بنجاح.');
 });
 
 document.querySelectorAll('.toggle-password').forEach((button) => {

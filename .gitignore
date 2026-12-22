@@ -1,3 +1,8 @@
+# Python environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+
 # Private keys and local TLS certificates
 *.pem
 *.pfx
